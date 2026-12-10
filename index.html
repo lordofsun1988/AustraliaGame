@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ГеоЕкспедиція: Таємниці Австралії (7 клас НУШ)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-light: #273549;
+    --border: #475569;
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --teal: #14b8a6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --card-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 8px 10px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Header */
+  .topbar {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    border: 1.5px solid #fde68a;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+  }
+
+  .brand-title {
+    font-weight: 800;
+    font-size: clamp(14px, 3.6vw, 18px);
+    color: #fde68a;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .score-pill {
+    background: #0f172a;
+    border: 1.5px solid var(--accent);
+    color: #fde68a;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 11px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+
+  .btn-tool {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 10px;
+    min-height: 38px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.12s, border-color 0.2s, background 0.2s;
+  }
+
+  .btn-tool:hover {
+    border-color: var(--accent);
+    background: #334155;
+  }
+
+  .btn-tool:active {
+    transform: translateY(1px);
+  }
+
+  /* Stage Navigation */
+  .stage-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 2px 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .stage-nav::-webkit-scrollbar { height: 5px; }
+  .stage-nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .stage-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 6px 12px;
+    background: var(--panel);
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .stage-btn:hover {
+    border-color: #64748b;
+    color: #e2e8f0;
+  }
+
+  .stage-btn.active {
+    background: linear-gradient(180deg, #92400e, #78350f);
+    color: #fef3c7;
+    border-color: var(--accent);
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+  }
+
+  .stage-btn.done {
+    border-color: var(--green);
+    color: #bbf7d0;
+  }
+
+  /* Canvas Stage Container */
+  .scene-card {
+    background: #0b1120;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    position: relative;
+  }
+
+  .scene-header {
+    background: #162033;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1.5px solid #293548;
+    font-size: 12px;
+  }
+
+  .scene-badge {
+    background: #0f766e;
+    color: #ccfbf1;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+
+  .scene-hint {
+    color: #cbd5e1;
+    font-size: 11.5px;
+    text-align: right;
+  }
+
+  .canvas-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  canvas#gameCanvas {
+    display: block;
+    width: 100%;
+    height: clamp(220px, 40dvh, 360px);
+    max-width: 100%;
+    user-select: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  /* Floating Encyclopedia Info Card on Scene */
+  .spot-popover {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid #38bdf8;
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    z-index: 10;
+  }
+
+  .spot-popover.visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .spot-pop-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #7dd3fc;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .spot-pop-desc {
+    font-size: 12.5px;
+    color: #e2e8f0;
+    line-height: 1.38;
+  }
+
+  .spot-pop-close {
+    background: #1e293b;
+    border: 1px solid #475569;
+    color: #cbd5e1;
+    border-radius: 6px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .spot-pop-close:hover {
+    border-color: #f59e0b;
+    color: #fff;
+  }
+
+  /* Touch D-pad for Explorer stages */
+  .dpad-bar {
+    background: #162033;
+    border-top: 1.5px solid #293548;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .dpad-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .dpad-btn {
+    min-width: 42px;
+    min-height: 38px;
+    background: var(--panel-light);
+    color: #f8fafc;
+    border: 1.5px solid #64748b;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    display: grid;
+    place-items: center;
+    transition: background 0.1s, transform 0.08s;
+  }
+
+  .dpad-btn:active {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: #fef3c7;
+    transform: scale(0.95);
+  }
+
+  .dpad-info {
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  /* Task & Quiz Card */
+  .task-card {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .task-step {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .tags-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .gr-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #1e3a8a;
+    color: #bfdbfe;
+    border: 1px solid #3b82f6;
+  }
+
+  .action-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #064e3b;
+    color: #6ee7b7;
+    border: 1px solid #10b981;
+  }
+
+  .task-question {
+    font-size: clamp(14.5px, 3.8vw, 16.5px);
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .task-context {
+    font-size: 13px;
+    color: #cbd5e1;
+    background: #151f32;
+    border-left: 3px solid var(--teal);
+    padding: 8px 11px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Interactive Map Task Banner */
+  .map-task-prompt {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(14, 165, 233, 0.14));
+    border: 1.5px dashed #34d399;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .map-task-text {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #a7f3d0;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+
+  .opt-btn {
+    min-height: 44px;
+    padding: 9px 12px;
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1.5px solid #475569;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: border-color 0.15s, background 0.15s, transform 0.08s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #31425b;
+  }
+
+  .opt-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .opt-btn.correct {
+    background: #14532d;
+    border-color: #22c55e;
+    color: #dcfce7;
+  }
+
+  .opt-btn.wrong {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: #fee2e2;
+  }
+
+  .opt-btn:disabled {
+    cursor: default;
+    opacity: 0.92;
+  }
+
+  .opt-key {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #0f172a;
+    border: 1px solid #64748b;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .feedback-box {
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    display: none;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .feedback-box.show { display: flex; }
+
+  .feedback-box.ok {
+    background: #052e16;
+    border: 1.5px solid #22c55e;
+    color: #bbf7d0;
+  }
+
+  .feedback-box.err {
+    background: #450a0a;
+    border: 1.5px solid #ef4444;
+    color: #fecaca;
+  }
+
+  .task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .btn-primary {
+    min-height: 42px;
+    padding: 8px 16px;
+    background: linear-gradient(180deg, #fbbf24, #f59e0b);
+    color: #0f172a;
+    border: 1.5px solid #fef3c7;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3);
+    transition: transform 0.1s, filter 0.15s;
+  }
+
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-primary:active { transform: translateY(1px); }
+
+  .btn-secondary {
+    min-height: 40px;
+    padding: 7px 12px;
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1.5px solid #475569;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .btn-secondary:hover { border-color: #94a3b8; }
+
+  /* Diploma Panel */
+  .diploma-box {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .diploma-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .gr-stat {
+    background: #0f172a;
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .gr-stat-title { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .gr-stat-val { font-size: 17px; font-weight: 800; color: #fde68a; }
+
+  .diploma-input-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .diploma-input {
+    flex: 1 1 200px;
+    min-height: 42px;
+    padding: 8px 12px;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1.5px solid #64748b;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  /* Modal Guide */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--panel);
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-head {
+    padding: 10px 14px;
+    background: #0f172a;
+    border-bottom: 1.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-body {
+    padding: 12px 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .guide-item {
+    background: #151f32;
+    border: 1.5px solid #334155;
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  .guide-item h4 { margin: 0 0 5px; color: #fde68a; font-size: 14.5px; }
+  .guide-item p { margin: 0; font-size: 13px; color: #e2e8f0; }
+
+  @media (max-width: 540px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .diploma-grid { grid-template-columns: 1fr; }
+    .scene-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🦘</div>
+      <div>
+        <div class="brand-title">ГеоЕкспедиція: Таємниці Австралії</div>
+        <div class="brand-sub">Географія 7 клас НУШ • §19–§23 • Інтерактивна HD-версія</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="score-pill" id="scoreDisplay">⭐ 0 / 360</div>
+      <button class="btn-tool" id="btnGuide" title="Відкрити повний довідник">📖 Довідник</button>
+      <button class="btn-tool" id="btnSound" title="Увімкнути або вимкнути звук">🔊 Звук</button>
+      <button class="btn-tool" id="btnSaveHtml" title="Завантажити гру одним HTML-файлом">💾 Файл (.html)</button>
+    </div>
+  </header>
+
+  <!-- Stages Navigation -->
+  <nav class="stage-nav" id="stageNav" aria-label="Етапи гри"></nav>
+
+  <!-- Interactive HD Scene -->
+  <section class="scene-card">
+    <div class="scene-header">
+      <span class="scene-badge" id="sceneBadge">Етап 1 • §19</span>
+      <span class="scene-hint" id="sceneHint">Натискайте на об'єкти на сцені, щоб відкрити довідку</span>
+    </div>
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="840" height="330"></canvas>
+      <!-- Interactive Encyclopedia Popover -->
+      <div class="spot-popover" id="spotPopover">
+        <div>
+          <div class="spot-pop-title" id="spotPopTitle">📍 Об'єкт</div>
+          <div class="spot-pop-desc" id="spotPopDesc">Опис з довідника</div>
+        </div>
+        <button class="spot-pop-close" id="btnCloseSpotPop" title="Сховати картку">✖</button>
+      </div>
+    </div>
+    <div class="dpad-bar" id="dpadBar">
+      <div class="dpad-controls">
+        <button class="dpad-btn" data-dir="left" aria-label="Ліворуч">◀</button>
+        <button class="dpad-btn" data-dir="up" aria-label="Вгору">▲</button>
+        <button class="dpad-btn" data-dir="down" aria-label="Вниз">▼</button>
+        <button class="dpad-btn" data-dir="right" aria-label="Праворуч">▶</button>
+      </div>
+      <div class="dpad-info" id="dpadInfo">Торкайтесь точок на сцені або керуйте дослідником</div>
+    </div>
+  </section>
+
+  <!-- Task & Interactive Panel -->
+  <main class="task-card" id="taskCard">
+    <div class="task-meta">
+      <span class="task-step" id="taskStep">Завдання 1 з 4</span>
+      <div class="tags-row">
+        <span class="action-tag" id="taskTypeTag" style="display:none;">🎯 Інтерактив на карті</span>
+        <span class="gr-tag" id="taskGr">ГР1 • Робота з картою</span>
+      </div>
+    </div>
+    <div class="task-question" id="taskQuestion">Завантаження експедиції...</div>
+    <div class="task-context" id="taskContext"></div>
+    <div id="interactivePromptArea" style="display:none;"></div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <div id="diplomaContainer" style="display:none;"></div>
+    <div class="feedback-box" id="feedbackBox"></div>
+    <div class="task-footer">
+      <button class="btn-secondary" id="btnHint">💡 Підказка</button>
+      <button class="btn-primary" id="btnNext" style="display:none;">Далі ➔</button>
+    </div>
+  </main>
+</div>
+
+<!-- Illustrated Reference Modal -->
+<div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="guideTitle" style="color:#fde68a;">📖 Короткий довідник: Австралія (7 клас)</strong>
+      <button class="btn-tool" id="btnCloseGuide">✖ Закрити</button>
+    </div>
+    <div class="modal-body">
+      <div class="guide-item">
+        <h4>1. Географічне положення та відкриття (§19)</h4>
+        <p>Австралія — найменший материк (7,7 млн км²), повністю лежить у <b>Південній</b> та <b>Східній</b> півкулях. Посередині перетинається <b>Південним тропіком</b>. Крайні точки: пн. — <b>м. Йорк</b>, пд. — <b>м. Південно-Східний</b>, зх. — <b>м. Стіп-Пойнт</b>, сх. — <b>м. Байрон</b>. Відкривачі: <b>В. Янсзон</b> (1606, п-ів Кейп-Йорк), <b>А. Тасман</b> (1642–1644, о. Тасманія), <b>Дж. Кук</b> (1770, східне узбережжя, Великий Бар’єрний риф).</p>
+      </div>
+      <div class="guide-item">
+        <h4>2. Тектоніка, рельєф та корисні копалини (§20)</h4>
+        <p>В основі материка — давня <b>Австралійська платформа</b>, на сході — <b>Великий Вододільний хребет</b> (область герцинської складчастості, найвища точка — <b>г. Косцюшко, 2228 м</b>). Австралія — найнижчий материк, тут <b>немає діючих вулканів і сучасних льодовиків</b>. Багата на залізні руди, золото, уран (фундамент платформи), боксити (п-ів Кейп-Йорк), кам’яне вугілля (схід).</p>
+      </div>
+      <div class="guide-item">
+        <h4>3. Клімат та кліматичні пояси (§21, ПР №13)</h4>
+        <p>Найсухіший материк Землі (2/3 площі — пустелі й напівпустелі). Пояси: <b>субекваторіальний</b>, <b>тропічний</b> (найбільший: сухий континентальний у центрі та вологий морський на сході), <b>субтропічний</b> і <b>помірний</b> (південь о. Тасманія). Східне узбережжя зволожують південно-східні пасати та тепла Східноавстралійська течія, але гори затримують вологу.</p>
+      </div>
+      <div class="guide-item">
+        <h4>4. Води суходолу (§21–22)</h4>
+        <p>Пересихаючі річки внутрішніх районів називають <b>кріками</b> (найбільший — <b>Купер-Крік</b>). Найбільша річкова система — <b>Муррей</b> із притокою <b>Дарлінг</b>. Найбільше озеро — солоне безстічне <b>Ейр-Норт (-16 м)</b>. Під Центральною низовиною залягає найбільший у світі <b>Великий Артезіанський басейн</b>.</p>
+      </div>
+      <div class="guide-item">
+        <h4>5. Природні зони, органічний світ та екологія (§22–23)</h4>
+        <p>Через давню ізоляцію 75% рослин і 90% тварин — <b>ендеміки</b> (кенгуру, коала, качкодзьоб, єхидна, страус ему, евкаліпт, пляшкове дерево). Зарості колючих вічнозелених чагарників називають <b>скребом</b>. Єдина держава — <b>Австралійський Союз</b> (столиця — <b>Канберра</b>, найбільші міста — Сідней, Мельбурн; корінні жителі — аборигени). Екопроблеми: завезені кролі, лісові пожежі, опустелювання, знебарвлення коралів Великого Бар’єрного рифу.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cross-browser polyfills
+(function() {
+  if (!window.requestAnimationFrame) {
+    window.requestAnimationFrame = window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || function(cb) { return setTimeout(function() { cb(Date.now()); }, 16); };
+  }
+  if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.ellipse) {
+    CanvasRenderingContext2D.prototype.ellipse = function(x, y, rx, ry, rot, sa, ea, ccw) {
+      this.save(); this.translate(x, y); this.rotate(rot || 0); this.scale(rx || 1, ry || 1);
+      this.arc(0, 0, 1, sa, ea, ccw); this.restore();
+    };
+  }
+  if (!Math.hypot) {
+    Math.hypot = function() {
+      var sum = 0;
+      for (var i = 0; i < arguments.length; i++) sum += arguments[i] * arguments[i];
+      return Math.sqrt(sum);
+    };
+  }
+})();
+
+(() => {
+  // ===== WEB AUDIO SYNTHESIZER =====
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(freq, dur = 0.11, type = 'sine', vol = 0.08, slide = null) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (slide) osc.frequency.exponentialRampToValueAtTime(slide, audioCtx.currentTime + dur);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function sfxStep() { playTone(320, 0.05, 'sine', 0.04, 420); }
+  function sfxInfo() { playTone(587.33, 0.08, 'triangle', 0.06); }
+  function sfxOk() {
+    playTone(523.25, 0.09, 'triangle', 0.08);
+    setTimeout(() => playTone(659.25, 0.09, 'triangle', 0.08), 80);
+    setTimeout(() => playTone(783.99, 0.16, 'triangle', 0.09), 160);
+  }
+  function sfxErr() {
+    playTone(210, 0.14, 'sawtooth', 0.07, 130);
+  }
+
+  // ===== CANVAS ROUNDED RECT & LABEL MANAGER =====
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  class CanvasLabelManager {
+    constructor(ctx) {
+      this.ctx = ctx;
+      this.boxes = [];
+    }
+    reset() { this.boxes = []; }
+    draw(text, x, y, bg = 'rgba(15, 23, 42, 0.90)', fg = '#f8fafc', border = '#f59e0b') {
+      const ctx = this.ctx;
+      ctx.font = '600 11.5px "Segoe UI", system-ui, sans-serif';
+      const padX = 8;
+      const h = 21;
+      const w = Math.ceil(ctx.measureText(text).width) + padX * 2;
+      let bx = Math.max(6, Math.min(840 - w - 6, Math.round(x - w / 2)));
+      let by = Math.max(6, Math.min(330 - h - 6, Math.round(y - h / 2)));
+
+      let attempts = 0;
+      while (attempts < 12) {
+        const hit = this.boxes.some(b =>
+          bx < b.x + b.w + 4 && bx + w + 4 > b.x &&
+          by < b.y + b.h + 3 && by + h + 3 > b.y
+        );
+        if (!hit) break;
+        by += (attempts % 2 === 0 ? 23 : -23);
+        by = Math.max(6, Math.min(330 - h - 6, by));
+        attempts++;
+      }
+
+      this.boxes.push({ x: bx, y: by, w, h });
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = 2;
+      ctx.fillStyle = bg;
+      roundRectPath(ctx, bx, by, w, h, 6);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1.4;
+      roundRectPath(ctx, bx, by, w, h, 6);
+      ctx.stroke();
+
+      ctx.fillStyle = fg;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, bx + w / 2, by + h / 2 + 0.5);
+    }
+  }
+
+  // ===== CURRICULUM STAGES DATA (9 STAGES, 36 TASKS = 360 PTS) =====
+  // Added `info` to every hotspot so clicking ANY object opens an encyclopedia card!
+  // Added `type: 'map_click'` tasks where the student must click or guide the explorer to an object!
+  const STAGES = [
+    {
+      id: 0,
+      short: '1. Положення і відкриття',
+      badge: 'Етап 1 • §19 Географічне положення',
+      mode: 'map_explore',
+      hint: 'Натискайте на точки на карті для довідки або керуйте кораблем',
+      hotspots: [
+        { id: 'york', label: 'м. Йорк (Пн)', x: 525, y: 56, color: '#ef4444', info: 'Крайня північна точка материка (10°41′ пд. ш.). Розташована на півострові Кейп-Йорк. Відділена від Нової Гвінеї вузькою Торресовою протокою.' },
+        { id: 'se', label: 'м. Пд-Східний', x: 575, y: 245, color: '#ef4444', info: 'Крайня південна точка материкової Австралії (39°08′ пд. ш.). Омивається водами Бассової протоки, яка відділяє острів Тасманія.' },
+        { id: 'steep', label: 'м. Стіп-Пойнт (Зх)', x: 255, y: 162, color: '#ef4444', info: 'Крайня західна точка материка (113°09′ сх. д.) на березі затоки Шарк в Індійському океані. Назву («Крутий мис») дав Джеймс Кук.' },
+        { id: 'byron', label: 'м. Байрон (Сх)', x: 618, y: 175, color: '#ef4444', info: 'Крайня східна точка материкової Австралії (153°38′ сх. д.) на узбережжі Тихого океану (Коралове море).' },
+        { id: 'tropic', label: 'Південний тропік', x: 430, y: 152, color: '#f59e0b', info: 'Паралель 23°26′ пд. ш. перетинає Австралію майже посередині, через що більша частина материка лежить у тропічному поясі.' }
+      ],
+      tasks: [
+        {
+          gr: 'ГР1 • Географічне положення',
+          q: 'У яких півкулях Землі повністю розташований материк Австралія?',
+          ctx: 'Натисніть на точки на карті, щоб переглянути координати крайніх точок із довідника.',
+          opts: ['У Південній та Східній півкулях', 'У Північній та Східній півкулях', 'У Південній та Західній півкулях', 'У всіх чотирьох півкулях'],
+          ans: 0,
+          hint: 'Австралія розташована на південь від екватора та на схід від Гринвіцького меридіана.',
+          explain: 'Правильно! Австралія повністю лежить у Південній та Східній півкулях, а посередині її перетинає Південний тропік.'
+        },
+        {
+          type: 'map_click',
+          targetId: 'tropic',
+          gr: 'ГР1 • Інтерактив на карті',
+          q: 'Підведіть дослідницький корабель або натисніть на лінію, яка перетинає Австралію майже посередині (23°26′ пд. ш.).',
+          ctx: 'Клікайте по об’єктах на карті — під картою відкриватиметься інформація з довідника!',
+          hint: 'Шукайте жовту пунктирну лінію та маркер «Південний тропік» у центрі материка.',
+          explain: 'Чудово! Південний тропік перетинає Австралію посередині — саме тому це найспекотніший і найсухіший материк.'
+        },
+        {
+          gr: 'ГР2 • Історія відкриття',
+          q: 'Хто з європейських мореплавців у 1606 році першим досяг північних берегів Австралії?',
+          ctx: 'Голландський капітан на кораблі «Дейфкен» висадився на західному узбережжі півострова Кейп-Йорк.',
+          opts: ['Джеймс Кук', 'Віллем Янсзон', 'Абель Тасман', 'Фернан Магеллан'],
+          ans: 1,
+          hint: 'Це був голландський мореплавець на початку XVII століття (1606 р.).',
+          explain: 'Вірно! Віллем Янсзон у 1606 році першим із європейців досяг берегів Австралії, хоча вважав їх частиною Нової Гвінеї.'
+        },
+        {
+          gr: 'ГР2 • Історія відкриття',
+          q: 'Який внесок у дослідження Австралії зробив англійський мореплавець Джеймс Кук у 1770 році?',
+          ctx: 'Експедиція на кораблі «Індевор» пройшла вздовж невідомого тоді східного узбережжя.',
+          opts: ['Відкрив острів Тасманія', 'Дослідив східне узбережжя та Великий Бар’єрний риф', 'Першим обігнув Африку', 'Відкрив річку Муррей'],
+          ans: 1,
+          hint: 'Саме він оголосив східне узбережжя володінням Великої Британії (Новий Південний Уельс).',
+          explain: 'Так! У 1770 р. Джеймс Кук наніс на карту східне узбережжя Австралії та ледь не зазнав аварії на Великому Бар’єрному рифі.'
+        }
+      ]
+    },
+    {
+      id: 1,
+      short: '2. Контурна карта (ПР №12)',
+      badge: 'Етап 2 • Практична робота №12',
+      mode: 'contour_map',
+      hint: 'Натискайте на об’єкти на контурній карті для перевірки та довідки',
+      hotspots: [
+        { id: 'carpentaria', label: 'Зат. Карпентарія', x: 472, y: 74, color: '#38bdf8', info: 'Велика мілководна затока Арафурського моря на півночі Австралії між півостровами Арнемленд і Кейп-Йорк.' },
+        { id: 'gab', label: 'Велика Австралійська зат.', x: 412, y: 222, color: '#38bdf8', info: 'Широка відкрита затока Індійського океану на півдні Австралії з високими стрімкими берегами (рівнина Налларбор).' },
+        { id: 'torres', label: 'Торресова протока', x: 526, y: 40, color: '#38bdf8', info: 'Протока між Австралією (м. Йорк) та островом Нова Гвінея. Сполучає Тихий та Індійський океани, має багато рифів.' },
+        { id: 'bass', label: 'Бассова протока', x: 545, y: 263, color: '#38bdf8', info: 'Протока завширшки близько 240 км, яка відокремлює острів Тасманія від материкової Австралії.' },
+        { id: 'gdr', label: 'Великий Вододільний хр.', x: 584, y: 155, color: '#d97706', info: 'Головна гірська система Австралії вздовж східного узбережжя. Гори давні, сильно зруйновані, з пологими західними схилами.' },
+        { id: 'central', label: 'Центральна низовина', x: 482, y: 155, color: '#22c55e', info: 'Велика плоска рівнина між Західноавстралійським плоскогір’ям і Великим Вододільним хребтом. Тут лежить озеро Ейр (-16 м).' },
+        { id: 'plateau', label: 'Західноавстралійське плоск.', x: 335, y: 150, color: '#f59e0b', info: 'Займає західну половину материка (висоти 300–600 м). Сформоване на щиті давньої платформи, багате на залізну руду й золото.' },
+        { id: 'tasmania', label: 'о. Тасманія', x: 548, y: 292, color: '#a855f7', info: 'Великий острів на південному сході, названий на честь голландського мореплавця Абеля Тасмана (відкритий у 1642 р.).' }
+      ],
+      tasks: [
+        {
+          type: 'map_click',
+          gr: 'ГР1 • Практична робота №12',
+          targetId: 'bass',
+          q: 'Знайдіть та натисніть на карті протоку, яка відокремлює острів Тасманія від материка.',
+          ctx: 'Натисніть безпосередньо на відповідний маркер на контурній карті (перевірте підказку в картці знизу).',
+          hint: 'Шукайте маркер між південним сходом материка та островом Тасманія (№4).',
+          explain: 'Правильно! Бассова протока відділяє острів Тасманія від материкової Австралії.'
+        },
+        {
+          type: 'map_click',
+          gr: 'ГР1 • Практична робота №12',
+          targetId: 'carpentaria',
+          q: 'Позначте на контурній карті велику затоку, що глибоко врізається в суходіл на півночі Австралії.',
+          ctx: 'Вона розташована між півостровами Арнемленд і Кейп-Йорк.',
+          hint: 'Натисніть на синій маркер на півночі материка (№1 — Затока Карпентарія).',
+          explain: 'Чудово! Затока Карпентарія розташована на півночі між півостровами Арнемленд і Кейп-Йорк.'
+        },
+        {
+          gr: 'ГР1 • Практична робота №12',
+          targetId: 'torres',
+          q: 'Яка протока відокремлює Австралію (мис Йорк) від острова Нова Гвінея на півночі?',
+          ctx: 'Відкрита іспанським мореплавцем Луїсом Ваесом де Торресом у 1606 році.',
+          opts: ['Бассова протока', 'Торресова протока', 'Магелланова протока', 'Берінгова протока'],
+          ans: 1,
+          hint: 'Названа на честь мореплавця Луїса де Торреса (маркер №3 на півночі).',
+          explain: 'Вірно! Торресова протока відділяє Австралію від Нової Гвінеї.'
+        },
+        {
+          type: 'map_click',
+          gr: 'ГР1 • Практична робота №12',
+          targetId: 'gdr',
+          q: 'Натисніть на карті на гірську систему, яка простягається вздовж усього східного узбережжя Австралії.',
+          ctx: 'Ці давні гори затримують вологі вітри з Тихого океану.',
+          hint: 'Шукайте помаранчевий маркер уздовж східного берега (№5 — Великий Вододільний хребет).',
+          explain: 'Так! Великий Вододільний хребет простягається вздовж усього східного узбережжя материка.'
+        }
+      ]
+    },
+    {
+      id: 2,
+      short: '3. Тектоніка, рельєф, надра',
+      badge: 'Етап 3 • §20 Тектоніка та корисні копалини',
+      mode: 'tectonic_profile',
+      hint: 'Натискайте на елементи геологічного профілю, щоб прочитати опис порід та копалин',
+      hotspots: [
+        { id: 'shield', label: 'Фундамент платформи (Fe, Au)', x: 205, y: 175, color: '#f59e0b', info: 'Кристалічний щит давньої Австралійської платформи (Західноавстралійське плоскогір’я). Тут зосереджені світові запаси залізних руд, золота та урану.' },
+        { id: 'basin', label: 'Центральна низовина (чохол)', x: 445, y: 185, color: '#22c55e', info: 'Прогин платформи, вкритий потужним осадовим чохлом. Містить гігантський Артезіанський басейн, поклади нафти і природного газу.' },
+        { id: 'kosciuszko', label: 'г. Косцюшко (2228 м)', x: 675, y: 105, color: '#ef4444', info: 'Найвища точка Австралії в Австралійських Альпах (Великий Вододільний хребет). Через малу висоту сучасних льодовиків тут немає.' }
+      ],
+      tasks: [
+        {
+          gr: 'ГР2 • Тектонічна будова',
+          q: 'Чому на материку Австралія немає жодного діючого вулкана та сучасних льодовиків?',
+          ctx: 'Натисніть на ділянки геологічного розрізу на екрані, щоб переглянути їхню будову.',
+          opts: [
+            'Материк лежить на давній платформі далеко від меж літосферних плит, а гори невисокі',
+            'Уся Австралія вкрита молодими складчастими горами',
+            'На материку занадто спекотно для вулканізму',
+            'Австралія розташована на дні океанічного жолоба'
+          ],
+          ans: 0,
+          hint: 'Вулкани виникають на межах літосферних плит, а льодовикам потрібна висота понад 4000–5000 м у цих широтах.',
+          explain: 'Саме так! Австралія лежить на давній стабільній платформі подалі від сейсмічних поясів, а її найвища вершина має лише 2228 м.'
+        },
+        {
+          type: 'map_click',
+          targetId: 'kosciuszko',
+          gr: 'ГР1 • Інтерактив на профілі',
+          q: 'Переведіть дослідника або натисніть на найвищу вершину Австралії (2228 м) на сході геологічного розрізу.',
+          ctx: 'Вона розташована в Австралійських Альпах на сході материка.',
+          hint: 'Клікніть на червоний маркер «г. Косцюшко (2228 м)» у правій частині профілю.',
+          explain: 'Вірно! Гора Косцюшко (2228 м) — найвища точка материкової Австралії.'
+        },
+        {
+          gr: 'ГР2 • Корисні копалини',
+          q: 'Де в Австралії зосереджені найбільші родовища залізних руд, золота та урану?',
+          ctx: 'Згадайте закономірність: рудні копалини пов’язані з магматичними й метаморфічними породами.',
+          opts: [
+            'У місцях виходу кристалічного фундаменту платформи (Західноавстралійське плоскогір’я)',
+            'Тільки в осадовому чохлі Центральної низовини',
+            'На коралових островах Великого Бар’єрного рифу',
+            'Виключно на дні Бассової протоки'
+          ],
+          ans: 0,
+          hint: 'Руди металів залягають у щитах давньої платформи на заході та в давніх горах.',
+          explain: 'Точно! На Західноавстралійському плоскогір’ї фундамент давньої платформи підходить близько до поверхні, тому там зосереджені гігантські поклади залізних руд, золота й урану.'
+        },
+        {
+          gr: 'ГР2 • Корисні копалини',
+          q: 'Якою рудною сировиною (для виплавки алюмінію) особливо багатий північний півострів Кейп-Йорк?',
+          ctx: 'В умовах жаркого й вологого клімату в корі вивітрювання утворилися величезні поклади цієї породи.',
+          opts: ['Бокситами', 'Калійними солями', 'Торфом', 'Графітом'],
+          ans: 0,
+          hint: 'З цієї руди виробляють легкий метал алюміній (австралійське родовище Вейпа — одне з найбільших у світі).',
+          explain: 'Правильно! Австралія посідає перше місце у світі за запасами та видобутком бокситів, зокрема на півострові Кейп-Йорк.'
+        }
+      ]
+    },
+    {
+      id: 3,
+      short: '4. Кліматичні пояси',
+      badge: 'Етап 4 • §21 Загальні риси клімату',
+      mode: 'climate_belts',
+      hint: 'Натискайте на кліматичні пояси Австралії, щоб дізнатися про їхні погодні умови',
+      hotspots: [
+        { id: 'subeq', label: 'Субекваторіальний пояс', x: 435, y: 78, color: '#22c55e', info: 'Субекваторіальний пояс (північ): спекотно цілий рік (+25…+28°C), чітко виражені два сезони — вологе літо (мусони) і суха зима.' },
+        { id: 'trop', label: 'Тропічний пояс (найбільший)', x: 430, y: 145, color: '#f59e0b', info: 'Тропічний пояс займає найбільшу площу: у центрі й на заході — сухий пустельний клімат (<250 мм опадів), а на сході — вологий морський.' },
+        { id: 'subtrop', label: 'Субтропічний пояс', x: 430, y: 205, color: '#38bdf8', info: 'Субтропічний пояс (південь): на південному заході — середземноморський тип (сухе літо, волога зима), на південному сході — рівномірно вологий.' },
+        { id: 'temp', label: 'Помірний пояс (о. Тасманія)', x: 548, y: 290, color: '#a855f7', info: 'Помірний морський клімат (південь о. Тасманія): прохолодне літо (+15°C), м’яка зима (+8°C) та рясні дощі цілий рік завдяки західним вітрам.' }
+      ],
+      tasks: [
+        {
+          gr: 'ГР2 • Кліматотвірні чинники',
+          q: 'Чому Австралія є найсухішим материком Землі?',
+          ctx: 'Клікніть на будь-який кліматичний пояс на карті, щоб переглянути його характеристику.',
+          opts: [
+            'Більша частина лежить у тропічному поясі високого тиску, а Великий Вододільний хребет затримує вологі пасати',
+            'Навколо Австралії проходять лише холодні океанічні течії',
+            'На материку цілий рік дують сухі західні вітри з Антарктиди',
+            'Через занадто велику висоту плоскогір’я над рівнем моря'
+          ],
+          ans: 0,
+          hint: 'Південний тропік + бар’єрна роль східних гір + холодна течія біля західних берегів.',
+          explain: 'Чудово! Тропічне положення з низхідними потоками повітря та гірський бар’єр на сході зумовлюють панування пустель і напівпустель.'
+        },
+        {
+          type: 'map_click',
+          targetId: 'temp',
+          gr: 'ГР1 • Інтерактив на карті',
+          q: 'Натисніть на кліматичний пояс, у якому цілий рік дмуть вологі західні вітри помірних широт.',
+          ctx: 'Цей пояс охоплює лише південну частину острова Тасманія.',
+          hint: 'Клікніть на фіолетовий маркер на острові Тасманія на півдні карти.',
+          explain: 'Правильно! Південь острова Тасманія розташований у помірному кліматичному поясі з морським вологим кліматом.'
+        },
+        {
+          gr: 'ГР2 • Океанічні течії',
+          q: 'Як впливає холодна Західноавстралійська течія на клімат західного узбережжя материка?',
+          ctx: 'Холодні води охолоджують приземне повітря і перешкоджають утворенню дощових хмар.',
+          opts: [
+            'Зменшує кількість опадів і сприяє утворенню пустель біля самого океану',
+            'Приносить рясні тропічні зливи щодня',
+            'Викликає сильні снігопади влітку',
+            'Підвищує температуру повітря на +15°C'
+          ],
+          ans: 0,
+          hint: 'Холодні течії біля західних берегів материків у тропіках завжди сушать узбережжя.',
+          explain: 'Точно! Холодна Західноавстралійська течія охолоджує повітря, тому дощі тут надзвичайно рідкісні, а пустелі підходять до самого Індійського океану.'
+        }
+      ]
+    },
+    {
+      id: 4,
+      short: '5. Кліматограми (ПР №13)',
+      badge: 'Етап 5 • Практична робота №13',
+      mode: 'climatograms',
+      hint: 'Натисніть на кліматограму А або Б, щоб відкрити її детальний розбір',
+      hotspots: [
+        { id: 'chartA', label: 'Розбір кліматограми А', x: 212, y: 42, color: '#f59e0b', info: 'Аліс-Спрингс (центр Австралії): тропічний пустельний клімат. Опадів ~250 мм/рік. У січні (літо) +29°C, у липні (зима) +12°C — значна амплітуда температур.' },
+        { id: 'chartB', label: 'Розбір кліматограми Б', x: 627, y: 42, color: '#14b8a6', info: 'Кернс (східне узбережжя): тропічний морський клімат. Опадів ~1850 мм/рік (максимум влітку в січні–березні). Рівний теплий хід температур (+21…+28°C).' }
+      ],
+      tasks: [
+        {
+          gr: 'ГР1 • Практична робота №13',
+          q: 'Проаналізуйте дві кліматограми на екрані. Яка з них відповідає тропічному пустельному клімату (Аліс-Спрингс)?',
+          ctx: 'Зверніть увагу на річну кількість опадів (мм) та вигин кривої температур (у Південній півкулі найтепліший місяць — січень!).',
+          opts: [
+            'Кліматограма А: опадів ~250 мм/рік, велика річна амплітуда температур (літо +29°C, зима +12°C)',
+            'Кліматограма Б: опадів ~1850 мм/рік, висока вологість і рівний теплий хід температур (+21…+28°C)',
+            'Обидві кліматограми показують помірний клімат',
+            'Жодна, бо в січні там температура -20°C'
+          ],
+          ans: 0,
+          hint: 'У тропічному пустельному кліматі дуже мало опадів (менше 250–300 мм) і значна різниця температур між літом і зимою.',
+          explain: 'Вірно! Кліматограма А відображає тропічний пустельний клімат центральної Австралії (Аліс-Спрингс), а Б — тропічний вологий (морський) клімат східного узбережжя (Кернс).'
+        },
+        {
+          gr: 'ГР2 • Практична робота №13',
+          q: 'Чому на кліматограмі Б (східне узбережжя Австралії) випадає понад 1800 мм опадів на рік?',
+          ctx: 'Порівняйте положення Аліс-Спрингс у центрі материка та Кернса на східному узбережжі.',
+          opts: [
+            'Вологі південно-східні пасати з Тихого океану та тепла Східноавстралійська течія приносять вологу на східні схили гір',
+            'Там проходить холодна течія і панує високий атмосферний тиск',
+            'Східне узбережжя розташоване на екваторі',
+            'Вологу приносять вітри з пустелі Вікторія'
+          ],
+          ans: 0,
+          hint: 'Пасати дмуть із Тихого океану на східні схили Великого Вододільного хребта.',
+          explain: 'Чудово! Південно-східні пасати насичуються вологою над теплою Східноавстралійською течією та віддають її на східних схилах гір.'
+        },
+        {
+          gr: 'ГР2 • Порівняння Африки й Австралії',
+          q: 'Що є спільного в кліматі південної частини Африки та південної частини Австралії?',
+          ctx: 'Виконайте висновок Практичної роботи №13, порівнявши кліматичні карти обох материків.',
+          opts: [
+            'Обидві території лежать у тропічному та субтропічному поясах: східні узбережжя вологі через пасати й теплі течії, а західні — посушливі',
+            'В обох регіонах цілий рік лежить сніг і панує арктичний клімат',
+            'Обидва регіони отримують понад 3000 мм опадів на західному узбережжі',
+            'Сезони року в них збігаються з Північною півкулею (липень — найхолодніший)'
+          ],
+          ans: 0,
+          hint: 'Згадайте про пасати з Індійського/Тихого океанів, теплі течії на сході та холодні (Бенгельська і Західноавстралійська) на заході.',
+          explain: 'Блискуче! Південь Африки та Австралії мають подібну циркуляцію: вологі східні узбережжя (теплі течії + пасати) та посушливі західні й внутрішні райони (холодні течії + високий тиск).'
+        }
+      ]
+    },
+    {
+      id: 5,
+      short: '6. Води суходолу',
+      badge: 'Етап 6 • §21–22 Поверхневі та підземні води',
+      mode: 'hydro_explore',
+      hint: 'Клікайте на річки, озеро Ейр та артезіанський басейн для перегляду довідки',
+      hotspots: [
+        { id: 'creek', label: 'Купер-Крік (пересихає)', x: 470, y: 120, color: '#f59e0b', info: 'Купер-Крік — найбільший пересихаючий водотік (крік) Австралії. Більшу частину року це сухе русло, яке наповнюється лише після сильних дощів.' },
+        { id: 'eyre', label: 'оз. Ейр-Норт (-16 м)', x: 420, y: 175, color: '#38bdf8', info: 'Безстічне солоне озеро Ейр-Норт — найбільше озеро та найнижча точка Австралії (-16 м нижче рівня моря). У сухий сезон вкривається кіркою солі.' },
+        { id: 'murray', label: 'р. Муррей і Дарлінг', x: 540, y: 215, color: '#22c55e', info: 'Муррей (2570 км) із довшою, але маловодною притокою Дарлінг — головна річкова система Австралії. Живиться снігами та дощами Австралійських Альп.' },
+        { id: 'artesian', label: 'Артезіанський басейн', x: 140, y: 265, color: '#a855f7', info: 'Великий Артезіанський басейн (понад 1,7 млн км²) — найбільше скупчення підземних вод у світі. Вода тепла й злегка солонувата, рятує вівчарство.' }
+      ],
+      tasks: [
+        {
+          gr: 'ГР2 • Термінологія та явища',
+          q: 'Як в Австралії називають тимчасові пересихаючі водотоки, що наповнюються водою лише після рідкісних злив?',
+          ctx: 'Натискайте на водні об’єкти на карті, щоб переглянути їхні особливості.',
+          opts: ['Ваді', 'Кріки', 'Фіорди', 'Естуарії'],
+          ans: 1,
+          hint: 'Найбільший із них — Купер-Крік, який іноді доносить воду до озера Ейр. (Ваді — це назва в Сахарі!).',
+          explain: 'Правильно! В Австралії пересихаючі річки називають кріками (наприклад, Купер-Крік), тоді як в Африці — ваді.'
+        },
+        {
+          type: 'map_click',
+          targetId: 'murray',
+          gr: 'ГР1 • Інтерактив на карті',
+          q: 'Підведіть дослідника або натисніть на найповноводнішу річкову систему Австралії, що бере початок у снігах Австралійських Альп.',
+          ctx: 'Шукайте постійну річкову систему на південному сході материка.',
+          hint: 'Натисніть на зелений маркер «р. Муррей і Дарлінг» на південному сході Австралії.',
+          explain: 'Точно! Муррей (із притокою Дарлінг) — найбільша та найповноводніша річкова система Австралії.'
+        },
+        {
+          gr: 'ГР1 • Озера Австралії',
+          q: 'Яке безстічне солоне озеро є найбільшим в Австралії та одночасно найнижчою точкою материка (-16 м)?',
+          ctx: 'У сухий сезон воно майже висихає і вкривається товстою кіркою солі, тому його називають «мертвим серцем Австралії».',
+          opts: ['Озеро Вікторія', 'Озеро Ейр-Норт', 'Озеро Чад', 'Озеро Танганьїка'],
+          ans: 1,
+          hint: 'Назване на честь англійського дослідника Едварда Ейра.',
+          explain: 'Вірно! Озеро Ейр-Норт (-16 м нижче рівня моря) — найбільше озеро та найнижча точка Австралії.'
+        },
+        {
+          gr: 'ГР3 • Підземні води',
+          q: 'Яке господарське значення має Великий Артезіанський басейн, що залягає під Центральною низовиною?',
+          ctx: 'Це найбільший у світі басейн підземних вод (площа понад 1,7 млн км²), але вода в ньому тепла і злегка солонувата.',
+          opts: [
+            'Використовується переважно для напування худоби на пасовищах (вівчарство) та технічних потреб',
+            'З нього зрошують тропічні рисові поля по всьому материку',
+            'Вода в ньому прісна й крижана, ідеальна для бутилювання без очищення',
+            'Підземні води в Австралії взагалі не видобувають'
+          ],
+          ans: 0,
+          hint: 'Через підвищену мінералізацію ця вода малопридатна для пиття людей і поливу городів, проте рятує пасовищне тваринництво.',
+          explain: 'Саме так! Свердловини Великого Артезіанського басейну забезпечують водою величезні пасовища овець у посушливих районах Австралії.'
+        }
+      ]
+    },
+    {
+      id: 6,
+      short: '7. Природні зони, ендеміки',
+      badge: 'Етап 7 • §22 Органічний світ та природні зони',
+      mode: 'safari_explore',
+      hint: 'Натискайте на тварин і рослини на сцені, щоб дізнатися про їхні пристосування',
+      hotspots: [
+        { id: 'platypus', label: 'Качкодзьоб (річка)', x: 165, y: 215, color: '#38bdf8', info: 'Качкодзьоб — унікальний яйцекладний ссавець-ендемік. Має дзьоб, перетинки на лапах і чудово плаває у прісних водоймах сходу Австралії.' },
+        { id: 'koala', label: 'Коала на евкаліпті', x: 355, y: 155, color: '#22c55e', info: 'Коала — деревний сумчастий ссавець, який живиться майже виключно листям певних видів евкаліпта і спить до 18–20 годин на добу.' },
+        { id: 'kangaroo', label: 'Рудий кенгуру', x: 525, y: 205, color: '#f59e0b', info: 'Рудий кенгуру — найбільший сумчастий ссавець планети (стрибки до 9 м у довжину). Символ Австралії, зображений на її державному гербі.' },
+        { id: 'scrub', label: 'Зарості скребу', x: 705, y: 185, color: '#d97706', info: 'Скреб — густі непрохідні зарості колючих вічнозелених чагарників (низькорослих евкаліптів та акацій) у напівпустелях Австралії.' }
+      ],
+      tasks: [
+        {
+          gr: 'ГР2 • Унікальність природи',
+          q: 'Чому 75% видів рослин і близько 90% видів тварин Австралії є ендеміками (не трапляються більше ніде у світі)?',
+          ctx: 'Клікніть на качкодзьоба, коалу, кенгуру та скреб на сцені, щоб відкрити довідник.',
+          opts: [
+            'Австралія дуже давно відокремилася від інших материків (Гондвани) і розвивалася ізольовано',
+            'Через дуже холодний клімат у минулому',
+            'Усіх цих тварин завезли європейські мореплавці',
+            'Тому що в Австралії немає жодних хижаків'
+          ],
+          ans: 0,
+          hint: 'Мільйони років ізоляції океанами зберегли давні групи тварин, які на інших материках вимерли.',
+          explain: 'Чудово! Тривала географічна ізоляція Австралії від інших материків зробила її «заповідником» давніх ендемічних видів.'
+        },
+        {
+          type: 'map_click',
+          targetId: 'scrub',
+          gr: 'ГР2 • Інтерактив на сцені',
+          q: 'Проведіть дослідника або натисніть на типові для напівпустель Австралії зарості колючих вічнозелених чагарників.',
+          ctx: 'У географії ці непрохідні зарості низькорослих акацій та евкаліптів мають спеціальну назву.',
+          hint: 'Натисніть на чагарники у правій пустельній частині сцени («Зарості скребу»).',
+          explain: 'Вірно! Скреб — це типові для посушливої Австралії густі зарості вічнозелених колючих чагарників.'
+        },
+        {
+          gr: 'ГР2 • Адаптації рослин',
+          q: 'Як листя евкаліпта пристосувалося до спекотного сонця й зменшення випаровування вологи?',
+          ctx: 'Евкаліпти не дають густої тіні — здається, ніби сонце просвічує крізь крону наскрізь.',
+          opts: [
+            'Листки повертаються ребром до сонячних променів, а коріння сягає глибоко до підземних вод',
+            'Евкаліпт скидає все листя на літо на 6 місяців',
+            'Листки вкриті товстим шаром снігу та льоду',
+            'Евкаліпт росте виключно під водою в озерах'
+          ],
+          ans: 0,
+          hint: 'Якщо поставити долоню ребром до лампи, тінь буде мінімальною!',
+          explain: 'Точно! Листки евкаліпта розташовані паралельно до променів сонця (ребром), тому майже не нагріваються і не дають густої тіні.'
+        },
+        {
+          gr: 'ГР2 • Тваринний світ',
+          q: 'Які унікальні яйцекладні ссавці мешкають в Австралії — вигодовують малят молоком, але розмножуються, відкладаючи яйця?',
+          ctx: 'Один із них чудово плаває в річках (зображений на монеті 20 центів), а інший вкритий голками.',
+          opts: ['Качкодзьоб і єхидна', 'Коала і вомбат', 'Страус ему і казуар', 'Собака динго і тасманійський диявол'],
+          ans: 0,
+          hint: 'У першого дзьоб нагадує качиний, а друга схожа на великого колючого їжака.',
+          explain: 'Правильно! Качкодзьоб і єхидна — найдавніші яйцекладні ссавці планети, ендеміки Австралії.'
+        }
+      ]
+    },
+    {
+      id: 7,
+      short: '8. Населення та екологія',
+      badge: 'Етап 8 • §23 Населення та екологічні проблеми',
+      mode: 'eco_city',
+      hint: 'Натискайте на міста та екологічні зони, щоб переглянути інформацію з довідника',
+      hotspots: [
+        { id: 'canberra', label: 'Канберра (столиця)', x: 575, y: 215, color: '#f59e0b', info: 'Канберра — столиця Австралійського Союзу. Спеціально спроєктоване місто-парк у глибині суходолу між Сіднеєм та Мельбурном.' },
+        { id: 'sydney', label: 'Сідней і Мельбурн', x: 605, y: 188, color: '#22c55e', info: 'Найбільші мегаполіси країни на південно-східному узбережжі. Тут у комфортних умовах проживає понад 80% усього населення Австралії.' },
+        { id: 'rabbits', label: 'Навала кролів і пожежі', x: 390, y: 175, color: '#ef4444', info: 'Завезені в XIX ст. кролі без природних ворогів знищили пасовища й прискорили опустелювання. Також материк потерпає від лісових пожеж.' },
+        { id: 'gbr', label: 'Великий Бар’єрний риф', x: 575, y: 88, color: '#38bdf8', info: 'Найбільша у світі система коралових рифів (понад 2300 км) у Кораловому морі. Потерпає від нагрівання океану та знебарвлення коралів.' }
+      ],
+      tasks: [
+        {
+          gr: 'ГР3 • Розселення населення',
+          q: 'Де проживає переважна більшість населення Австралійського Союзу і чому?',
+          ctx: 'Клікніть на точки на карті, щоб переглянути довідку про міста та екологію.',
+          opts: [
+            'На сході та південному сході материка — там найсприятливіший вологий клімат і родючіші ґрунти',
+            'У центрі материка навколо озера Ейр — там багато прісної води',
+            'Рівномірно по всій території від заходу до сходу',
+            'Виключно на північному півострові Кейп-Йорк'
+          ],
+          ans: 0,
+          hint: 'Люди обирають узбережжя з достатнім зволоженням, де розташовані Сідней, Мельбурн, Брисбен і столиця Канберра.',
+          explain: 'Вірно! Понад 80% австралійців мешкають на східному та південно-східному узбережжі з комфортним кліматом.'
+        },
+        {
+          type: 'map_click',
+          targetId: 'canberra',
+          gr: 'ГР1 • Інтерактив на карті',
+          q: 'Натисніть на столицю держави Австралійський Союз — місто, збудоване як компроміс між Сіднеєм і Мельбурном.',
+          ctx: 'Воно розташоване трохи вглиб материка на південному сході.',
+          hint: 'Клікніть на помаранчевий маркер «Канберра (столиця)» на південному сході.',
+          explain: 'Правильно! Столиця Австралії — Канберра, хоча найбільшими за населенням містами є Сідней та Мельбурн.'
+        },
+        {
+          gr: 'ГР3 • Екологічні проблеми',
+          q: 'Яку екологічну катастрофу спричинило завезення європейцями кролів до Австралії у XIX столітті?',
+          ctx: 'В Австралії у кролів не було природних хижаків, тому їхня кількість зросла до сотень мільйонів.',
+          opts: [
+            'Кролі знищили трав’яний покрив пасовищ, що призвело до опустелювання та витіснення місцевих сумчастих',
+            'Кролі повністю знищили корали Великого Бар’єрного рифу',
+            'Завдяки кролям зникли всі лісові пожежі',
+            'Кролі не прижилися в кліматі Австралії'
+          ],
+          ans: 0,
+          hint: 'Порушення природної рівноваги через інтродукцію чужорідних видів знищує рослинність і ґрунти.',
+          explain: 'Точно! Неконтрольоване розмноження кролів спустошило пасовища, прискорило опустелювання та позбавило корму місцевих травоїдних тварин.'
+        },
+        {
+          gr: 'ГР3 • Сучасні виклики',
+          q: 'Яка глобальна причина загрожує унікальній екосистемі Великого Бар’єрного рифу на північному сході Австралії?',
+          ctx: 'Коралові поліпи дуже чутливі до чистоти та температури океанічної води.',
+          opts: [
+            'Глобальне потепління й нагрівання океанічних вод, що викликає знебарвлення та загибель коралів',
+            'Замерзання Коралового моря взимку',
+            'Виверження підводних вулканів уздовж східного узбережжя',
+            'Надмірне опріснення океану річкою Муррей'
+          ],
+          ans: 0,
+          hint: 'Підвищення температури води змушує корали втрачати симбіотичні водорості — відбувається «знебарвлення» (bleaching).',
+          explain: 'Вірно! Потепління океану та забруднення вод викликають масове знебарвлення коралів Великого Бар’єрного рифу.'
+        }
+      ]
+    },
+    {
+      id: 8,
+      short: '9. Підсумковий турнір (ГР1–3)',
+      badge: 'Етап 9 • Підсумкове оцінювання (ГР1, ГР2, ГР3)',
+      mode: 'final_exam',
+      hint: 'Натискайте на узагальнюючі картки на сцені та завершуйте експедицію!',
+      hotspots: [
+        { id: 'sum_gr1', label: 'ГР1: Рекорди материка', x: 250, y: 105, color: '#38bdf8', info: 'Найменший (7,7 млн км²), найнижчий (середня висота 215 м), єдиний материк без діючих вулканів і сучасних льодовиків, повністю в Південній і Східній півкулях.' },
+        { id: 'sum_gr2', label: 'ГР2: Природа і клімат', x: 590, y: 105, color: '#f59e0b', info: 'Найсухіший материк Землі (2/3 — пустелі). Має найбільший у світі Артезіанський басейн, пересихаючі річки-кріки та 90% тварин-ендеміків.' },
+        { id: 'sum_gr3', label: 'ГР3: Країна-материк', x: 420, y: 245, color: '#22c55e', info: 'Австралійський Союз (столиця Канберра) — єдина держава світу, що займає цілий материк. Високорозвинена країна із суворим біоконтролем кордонів.' }
+      ],
+      tasks: [
+        {
+          gr: 'ГР1 • Орієнтування та картографія',
+          q: 'Учень рухається вздовж Південного тропіка Австралії із заходу на схід. У якій послідовності він перетне великі форми рельєфу?',
+          ctx: 'Клікніть на узагальнюючі маркери на сцені, щоб повторити ключові факти перед фіналом.',
+          opts: [
+            'Західноавстралійське плоскогір’я ➔ Центральна низовина ➔ Великий Вододільний хребет',
+            'Великий Вододільний хребет ➔ Центральна низовина ➔ Західноавстралійське плоскогір’я',
+            'Центральна низовина ➔ Західноавстралійське плоскогір’я ➔ гора Косцюшко',
+            'Західноавстралійське плоскогір’я ➔ гори Атлас ➔ Велика Австралійська затока'
+          ],
+          ans: 0,
+          hint: 'На заході розташоване давнє плоскогір’я, посередині — низовина, на сході — хребет.',
+          explain: 'Ідеально! Із заходу на схід: Західноавстралійське плоскогір’я ➔ Центральна низовина ➔ Великий Вододільний хребет.'
+        },
+        {
+          gr: 'ГР2 • Природні закономірності',
+          q: 'Встановіть логічний ланцюжок: «Давня платформа + тропічний пояс високого тиску + бар’єр гір на сході» ➔ ...',
+          ctx: 'Поєднайте знання про тектоніку, клімат і внутрішні води Австралії.',
+          opts: [
+            'Рівнинний рельєф, панування пустель, бідна річкова мережа з кріками та великі артезіанські басейни',
+            'Високі гори з льодовиками, повноводні річки цілий рік та вологі екваторіальні ліси по всьому материку',
+            'Активний вулканізм, часті землетруси та густа мережа судноплавних річок у центрі',
+            'Полярні пустелі та багаторічна мерзлота'
+          ],
+          ans: 0,
+          hint: 'Усі компоненти природи материка тісно взаємопов’язані в єдиний комплекс.',
+          explain: 'Блискуче! Саме так поєднуються тектоніка, рельєф, сухий тропічний клімат і характер вод суходолу Австралії.'
+        },
+        {
+          gr: 'ГР3 • Природа і людина',
+          q: 'Чому в Австралії діють надзвичайно суворі карантинні правила щодо ввезення будь-яких рослин, насіння, тварин чи продуктів харчування?',
+          ctx: 'Навіть за яблуко в рюкзаку турист в аеропорту Сіднея може отримати величезний штраф.',
+          opts: [
+            'Щоб захистити вразливу ендемічну природу від нових чужорідних видів, шкідників та хвороб',
+            'Тому що в Австралії взагалі не вирощують власних продуктів',
+            'Через загрозу виверження вулканів',
+            'Щоб збільшити кількість диких кролів'
+          ],
+          ans: 0,
+          hint: 'Досвід із завезеними кролями та очеретяною ропухою навчив австралійців берегти унікальну біосферу.',
+          explain: 'Абсолютно вірно! Суворий біоконтроль оберігає унікальних ендеміків Австралії від екологічних катастроф.'
+        }
+      ]
+    }
+  ];
+
+  // ===== GAME STATE =====
+  let currentStage = 0;
+  let currentTaskIdx = 0;
+  let answered = false;
+  let totalScore = 0;
+  const completedTasks = new Set();
+  const grScores = { GR1: 0, GR2: 0, GR3: 0 };
+  const grMax = { GR1: 0, GR2: 0, GR3: 0 };
+
+  STAGES.forEach(st => st.tasks.forEach(t => {
+    if (t.gr.startsWith('ГР1')) grMax.GR1 += 10;
+    else if (t.gr.startsWith('ГР2')) grMax.GR2 += 10;
+    else grMax.GR3 += 10;
+  }));
+
+  // Smooth explorer coordinates (current + target for lerp movement)
+  const explorer = { x: 420, y: 155, tx: 420, ty: 155, facing: 1 };
+  let selectedHotspotId = null;
+  let animTick = 0;
+
+  // ===== DOM ELEMENTS =====
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const LOGICAL_W = 840, LOGICAL_H = 330;
+
+  function syncCanvasResolution() {
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(280, rect.width || canvas.clientWidth || 840);
+    const cssH = Math.max(160, rect.height || canvas.clientHeight || 330);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    ctx.setTransform(targetW / LOGICAL_W, 0, 0, targetH / LOGICAL_H, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+  }
+  window.addEventListener('resize', syncCanvasResolution);
+  window.addEventListener('orientationchange', () => setTimeout(syncCanvasResolution, 120));
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(syncCanvasResolution).observe(canvas); } catch (e) {}
+  }
+
+  const labelMgr = new CanvasLabelManager(ctx);
+  const stageNav = document.getElementById('stageNav');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+  const sceneBadge = document.getElementById('sceneBadge');
+  const sceneHint = document.getElementById('sceneHint');
+  const taskStep = document.getElementById('taskStep');
+  const taskTypeTag = document.getElementById('taskTypeTag');
+  const taskGr = document.getElementById('taskGr');
+  const taskQuestion = document.getElementById('taskQuestion');
+  const taskContext = document.getElementById('taskContext');
+  const interactivePromptArea = document.getElementById('interactivePromptArea');
+  const optionsGrid = document.getElementById('optionsGrid');
+  const feedbackBox = document.getElementById('feedbackBox');
+  const btnHint = document.getElementById('btnHint');
+  const btnNext = document.getElementById('btnNext');
+  const dpadBar = document.getElementById('dpadBar');
+  const dpadInfo = document.getElementById('dpadInfo');
+  const diplomaContainer = document.getElementById('diplomaContainer');
+
+  const spotPopover = document.getElementById('spotPopover');
+  const spotPopTitle = document.getElementById('spotPopTitle');
+  const spotPopDesc = document.getElementById('spotPopDesc');
+  document.getElementById('btnCloseSpotPop').onclick = () => {
+    spotPopover.classList.remove('visible');
+    selectedHotspotId = null;
+  };
+
+  function showSpotInfo(hotspot, customPrefix = '📍 ') {
+    if (!hotspot) return;
+    selectedHotspotId = hotspot.id;
+    spotPopTitle.textContent = customPrefix + hotspot.label;
+    spotPopDesc.textContent = hotspot.info || 'Інтерактивний об’єкт карти Австралії.';
+    spotPopover.classList.add('visible');
+    sfxInfo();
+  }
+
+  function hideSpotInfo() {
+    spotPopover.classList.remove('visible');
+    selectedHotspotId = null;
+  }
+
+  // ===== HD VECTOR & SMOOTH DRAWING HELPERS =====
+  function drawAustraliaSilhouette(offsetX = 0, offsetY = 0, scale = 1, fill = '#d97706', stroke = '#fef3c7') {
+    const mainland = [
+      [365, 65], [400, 58], [435, 62], [448, 86], [492, 92], [512, 62],
+      [526, 48], [545, 76], [575, 112], [608, 152], [616, 178], [595, 215],
+      [574, 244], [542, 246], [510, 232], [488, 224], [462, 204], [422, 200],
+      [372, 206], [322, 218], [284, 215], [274, 194], [256, 162], [275, 132],
+      [318, 108], [344, 82]
+    ];
+    const tasmania = [
+      [536, 272], [564, 272], [560, 298], [540, 298]
+    ];
+
+    ctx.save();
+    ctx.translate(offsetX, offsetY);
+    ctx.scale(scale, scale);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // Soft ambient shadow
+    ctx.save();
+    ctx.shadowColor = 'rgba(2, 6, 23, 0.55)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetX = 4;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    mainland.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Crisp outline
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    mainland.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+    ctx.closePath();
+    ctx.stroke();
+
+    // Tasmania
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    tasmania.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawOceanGradient() {
+    const grad = ctx.createLinearGradient(0, 0, 0, 330);
+    grad.addColorStop(0, '#075985');
+    grad.addColorStop(0.5, '#0c4a6e');
+    grad.addColorStop(1, '#082f49');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 840, 330);
+
+    // Smooth animated ocean ripples
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
+    ctx.lineWidth = 1.5;
+    for (let y = 24; y < 320; y += 34) {
+      const shift = Math.sin(animTick * 0.03 + y * 0.1) * 14;
+      for (let x = 20; x < 820; x += 85) {
+        ctx.beginPath();
+        ctx.moveTo(x + shift, y);
+        ctx.quadraticCurveTo(x + shift + 14, y - 3, x + shift + 28, y);
+        ctx.stroke();
+      }
+    }
+
+    // Equator & Tropic of Capricorn
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+    ctx.setLineDash([7, 6]);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(840, 20); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, 152); ctx.lineTo(840, 152); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function drawExplorerSprite(x, y, isShip = false) {
+    const bob = Math.sin(animTick * 0.1) * 2.2;
+    const moving = Math.hypot(explorer.tx - explorer.x, explorer.ty - explorer.y) > 2;
+    const walkSwing = moving ? Math.sin(animTick * 0.35) * 3.5 : 0;
+
+    ctx.save();
+    ctx.translate(x, y + bob);
+
+    // Ground/Water shadow
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.38)';
+    ctx.beginPath();
+    ctx.ellipse(0, 13, 14, 4.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (isShip) {
+      ctx.scale(explorer.facing, 1);
+      // Smooth hull
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.moveTo(-16, 2); ctx.lineTo(16, 2); ctx.lineTo(11, 11); ctx.lineTo(-11, 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Mast & Sail
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-1, 2); ctx.lineTo(-1, -16); ctx.stroke();
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.moveTo(0, -14); ctx.quadraticCurveTo(14, -8, 12, 0); ctx.lineTo(0, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Flag
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-1, -18, 7, 3.5);
+    } else {
+      // Smooth Explorer Avatar
+      // Legs
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-3, 4); ctx.lineTo(-4, 11 + walkSwing * 0.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(3, 4); ctx.lineTo(4, 11 - walkSwing * 0.5); ctx.stroke();
+
+      // Torso
+      ctx.fillStyle = '#0d9488';
+      roundRectPath(ctx, -7, -5, 14, 11, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#ccfbf1';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(0, -10, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(-2 + explorer.facing * 1.2, -10, 1.1, 0, Math.PI * 2);
+      ctx.arc(2 + explorer.facing * 1.2, -10, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Explorer Hat
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath();
+      ctx.ellipse(0, -14.5, 11, 2.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#b45309';
+      roundRectPath(ctx, -6, -20, 12, 6, 3);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawHotspots(hotspots, highlightId = null, maskTargetId = null) {
+    hotspots.forEach((h, idx) => {
+      const pulse = (Math.sin(animTick * 0.12 + idx) + 1) * 0.5;
+      const isSelected = selectedHotspotId === h.id;
+      const isTarget = highlightId && h.id === highlightId;
+      const isMasked = maskTargetId && h.id === maskTargetId && !answered;
+
+      // Outer glowing ring
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, (isSelected || isTarget ? 14 : 11) + pulse * 4, 0, Math.PI * 2);
+      ctx.fillStyle = isTarget ? 'rgba(34, 197, 94, 0.25)' : (isSelected ? 'rgba(56, 189, 248, 0.32)' : 'rgba(255, 255, 255, 0.16)');
+      ctx.fill();
+
+      // Core pin
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, isSelected || isTarget ? 8.5 : 7, 0, Math.PI * 2);
+      ctx.fillStyle = isTarget ? '#22c55e' : (isSelected ? '#38bdf8' : h.color);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      const labelText = isMasked ? `❓ Об’єкт №${idx + 1}` : h.label;
+      labelMgr.draw(
+        labelText,
+        h.x,
+        h.y - 21,
+        isTarget ? 'rgba(20, 83, 45, 0.94)' : (isSelected ? 'rgba(12, 74, 110, 0.96)' : 'rgba(15, 23, 42, 0.88)'),
+        '#f8fafc',
+        isTarget ? '#22c55e' : (isSelected ? '#38bdf8' : h.color)
+      );
+    });
+  }
+
+  // ===== SCENE RENDERERS FOR EACH STAGE =====
+  function renderScene() {
+    syncCanvasResolution();
+    labelMgr.reset();
+
+    // Smooth explorer interpolation (lerp)
+    explorer.x += (explorer.tx - explorer.x) * 0.18;
+    explorer.y += (explorer.ty - explorer.y) * 0.18;
+
+    const st = STAGES[currentStage];
+    const task = st.tasks[currentTaskIdx];
+    const activeMapTarget = (task && task.type === 'map_click' && !answered) ? task.targetId : null;
+    const completedMapTarget = (task && task.type === 'map_click' && answered) ? task.targetId : null;
+
+    if (st.mode === 'map_explore') {
+      drawOceanGradient();
+      const landGrad = ctx.createLinearGradient(256, 50, 616, 250);
+      landGrad.addColorStop(0, '#ea580c');
+      landGrad.addColorStop(0.5, '#d97706');
+      landGrad.addColorStop(1, '#65a30d');
+      drawAustraliaSilhouette(0, 0, 1, landGrad, '#fef3c7');
+
+      // Smooth mountain ridge peaks along East coast
+      ctx.fillStyle = 'rgba(120, 53, 15, 0.75)';
+      for (let y = 85; y <= 230; y += 18) {
+        const x = 542 + (y - 85) * 0.31;
+        ctx.beginPath();
+        ctx.moveTo(x - 7, y + 6); ctx.lineTo(x, y - 6); ctx.lineTo(x + 7, y + 6);
+        ctx.closePath();
+        ctx.fill();
+      }
+      labelMgr.draw('Екватор 0°', 75, 20, 'rgba(15,23,42,0.85)', '#fde68a', '#f59e0b');
+      labelMgr.draw('Південний тропік', 110, 152, 'rgba(15,23,42,0.85)', '#fde68a', '#f59e0b');
+      labelMgr.draw('Індійський океан', 155, 250, 'rgba(12,74,110,0.9)', '#bae6fd', '#38bdf8');
+      labelMgr.draw('Тихий океан', 725, 130, 'rgba(12,74,110,0.9)', '#bae6fd', '#38bdf8');
+      drawHotspots(st.hotspots, completedMapTarget);
+      drawExplorerSprite(explorer.x, explorer.y, true);
+    }
+
+    else if (st.mode === 'contour_map') {
+      const bgGrad = ctx.createLinearGradient(0, 0, 840, 330);
+      bgGrad.addColorStop(0, '#f1f5f9');
+      bgGrad.addColorStop(1, '#cbd5e1');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 840, 330);
+
+      // Clean graticule grid
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.25)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 840; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 330); ctx.stroke(); }
+      for (let y = 0; y < 330; y += 55) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(840, y); ctx.stroke(); }
+
+      drawAustraliaSilhouette(0, 0, 1, '#fef9c3', '#1e293b');
+      // Schematic Great Dividing Range
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(540, 82); ctx.lineTo(598, 175); ctx.lineTo(568, 238); ctx.stroke();
+
+      drawHotspots(st.hotspots, completedMapTarget, activeMapTarget);
+      drawExplorerSprite(explorer.x, explorer.y, false);
+    }
+
+    else if (st.mode === 'tectonic_profile') {
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 230);
+      skyGrad.addColorStop(0, '#0f172a');
+      skyGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, 840, 330);
+
+      // Mantle base
+      const mantleGrad = ctx.createLinearGradient(0, 235, 0, 320);
+      mantleGrad.addColorStop(0, '#991b1b');
+      mantleGrad.addColorStop(1, '#450a0a');
+      ctx.fillStyle = mantleGrad;
+      roundRectPath(ctx, 40, 235, 760, 85, 8);
+      ctx.fill();
+
+      // Ancient crystalline shield
+      ctx.fillStyle = '#b45309';
+      ctx.beginPath();
+      ctx.moveTo(60, 235); ctx.lineTo(60, 155); ctx.lineTo(310, 160);
+      ctx.lineTo(440, 195); ctx.lineTo(590, 185); ctx.lineTo(640, 235);
+      ctx.closePath();
+      ctx.fill();
+
+      // Sedimentary cover
+      ctx.fillStyle = '#eab308';
+      ctx.beginPath();
+      ctx.moveTo(310, 160); ctx.lineTo(445, 185); ctx.lineTo(585, 172);
+      ctx.lineTo(590, 185); ctx.lineTo(440, 195);
+      ctx.closePath();
+      ctx.fill();
+
+      // Folded mountains
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.moveTo(585, 235); ctx.lineTo(585, 172); ctx.lineTo(635, 135);
+      ctx.lineTo(675, 102); ctx.lineTo(715, 145); ctx.lineTo(755, 235);
+      ctx.closePath();
+      ctx.fill();
+      // Snow/highlight peak on Kosciuszko
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.moveTo(663, 112); ctx.lineTo(675, 102); ctx.lineTo(687, 114);
+      ctx.closePath();
+      ctx.fill();
+
+      // Pacific Ocean
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(735, 195, 85, 40);
+
+      // Mineral crystals
+      const drawGem = (gx, gy, col) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(gx, gy - 6); ctx.lineTo(gx + 6, gy); ctx.lineTo(gx, gy + 6); ctx.lineTo(gx - 6, gy);
+        ctx.closePath();
+        ctx.fill();
+      };
+      drawGem(145, 182, '#38bdf8');
+      drawGem(235, 188, '#fde047');
+      drawGem(190, 206, '#4ade80');
+      drawGem(615, 180, '#cbd5e1');
+
+      labelMgr.draw('Давня Австралійська платформа (без діючих вулканів!)', 340, 278, '#450a0a', '#fef3c7', '#f59e0b');
+      drawHotspots(st.hotspots, completedMapTarget);
+      drawExplorerSprite(explorer.x, Math.min(180, Math.max(115, explorer.y)), false);
+    }
+
+    else if (st.mode === 'climate_belts') {
+      drawOceanGradient();
+      drawAustraliaSilhouette(0, 0, 1, '#f59e0b', '#fef3c7');
+      // Subequatorial
+      ctx.save(); ctx.beginPath(); ctx.rect(250, 45, 380, 56); ctx.clip();
+      drawAustraliaSilhouette(0, 0, 1, '#16a34a', '#fef3c7'); ctx.restore();
+      // Subtropical
+      ctx.save(); ctx.beginPath(); ctx.rect(250, 186, 380, 68); ctx.clip();
+      drawAustraliaSilhouette(0, 0, 1, '#0284c7', '#fef3c7'); ctx.restore();
+      // Temperate Tasmania
+      ctx.save(); ctx.beginPath(); ctx.rect(520, 265, 60, 45); ctx.clip();
+      drawAustraliaSilhouette(0, 0, 1, '#7e22ce', '#fef3c7'); ctx.restore();
+
+      // Animated current arrows
+      const flow = (animTick * 0.6) % 26;
+      ctx.fillStyle = '#38bdf8';
+      for (let y = 195 - flow; y >= 110; y -= 26) {
+        ctx.beginPath(); ctx.moveTo(228, y - 6); ctx.lineTo(234, y + 6); ctx.lineTo(222, y + 6); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#ef4444';
+      for (let y = 100 + flow; y <= 210; y += 26) {
+        ctx.beginPath(); ctx.moveTo(638, y + 6); ctx.lineTo(644, y - 6); ctx.lineTo(632, y - 6); ctx.closePath(); ctx.fill();
+      }
+
+      labelMgr.draw('Холодна Західноавстралійська течія', 135, 165, '#0c4a6e', '#bae6fd', '#38bdf8');
+      labelMgr.draw('Тепла Східноавстралійська течія + Пасати', 715, 115, '#450a0a', '#fecaca', '#ef4444');
+      drawHotspots(st.hotspots, completedMapTarget);
+    }
+
+    else if (st.mode === 'climatograms') {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 840, 330);
+
+      const drawChart = (ox, title, subtitle, temps, rains, accentColor) => {
+        const w = 375, h = 265;
+        ctx.fillStyle = '#1e293b';
+        roundRectPath(ctx, ox, 32, w, h, 10);
+        ctx.fill();
+        ctx.strokeStyle = accentColor;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 13px "Segoe UI", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(title, ox + 12, 50);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px "Segoe UI", sans-serif';
+        ctx.fillText(subtitle, ox + 12, 66);
+
+        const plotX = ox + 36, plotY = 80, plotW = 305, plotH = 178;
+        ctx.fillStyle = '#0f172a';
+        roundRectPath(ctx, plotX, plotY, plotW, plotH, 6);
+        ctx.fill();
+
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const gy = plotY + (plotH / 4) * i;
+          ctx.beginPath(); ctx.moveTo(plotX, gy); ctx.lineTo(plotX + plotW, gy); ctx.stroke();
+        }
+
+        const months = ['С','Л','Б','К','Т','Ч','Л','С','В','Ж','Л','Г'];
+        const colW = plotW / 12;
+
+        rains.forEach((r, i) => {
+          const bh = Math.min(plotH - 6, (r / 350) * plotH);
+          ctx.fillStyle = '#0284c7';
+          roundRectPath(ctx, plotX + i * colW + 4, plotY + plotH - bh, colW - 8, bh, 2);
+          ctx.fill();
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '10px "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(months[i], plotX + i * colW + colW / 2, plotY + plotH + 13);
+        });
+
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2.8;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        temps.forEach((t, i) => {
+          const tx = plotX + i * colW + colW / 2;
+          const ty = plotY + plotH - (t / 35) * plotH;
+          if (i === 0) ctx.moveTo(tx, ty); else ctx.lineTo(tx, ty);
+        });
+        ctx.stroke();
+
+        temps.forEach((t, i) => {
+          const tx = plotX + i * colW + colW / 2;
+          const ty = plotY + plotH - (t / 35) * plotH;
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(tx, ty, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = '#fca5a5';
+        ctx.font = '10px "Segoe UI", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('+35°', plotX - 4, plotY + 8);
+        ctx.fillText('+18°', plotX - 4, plotY + plotH / 2);
+        ctx.fillText('0°C', plotX - 4, plotY + plotH);
+
+        ctx.fillStyle = '#7dd3fc';
+        ctx.textAlign = 'left';
+        ctx.fillText('350мм', plotX + plotW + 3, plotY + 8);
+        ctx.fillText('175мм', plotX + plotW + 3, plotY + plotH / 2);
+        ctx.fillText('0мм', plotX + plotW + 3, plotY + plotH);
+      };
+
+      drawChart(25, 'Кліматограма А (Аліс-Спрингс)', 'Річні опади: ~250 мм | Літо +29°C, Зима +12°C',
+        [29, 28, 25, 20, 15, 12, 12, 14, 18, 23, 26, 28],
+        [35, 40, 28, 16, 15, 14, 10, 10, 12, 20, 24, 30], '#f59e0b');
+
+      drawChart(440, 'Кліматограма Б (Кернс, сх. узбережжя)', 'Річні опади: ~1850 мм | Літо +28°C, Зима +21°C',
+        [28, 28, 27, 25, 23, 21, 21, 22, 23, 25, 27, 28],
+        [320, 340, 310, 170, 85, 45, 30, 28, 35, 45, 95, 180], '#14b8a6');
+
+      drawHotspots(st.hotspots);
+    }
+
+    else if (st.mode === 'hydro_explore') {
+      drawOceanGradient();
+      drawAustraliaSilhouette(0, 0, 1, '#ca8a04', '#fef3c7');
+      // Cooper Creek
+      ctx.strokeStyle = '#38bdf8';
+      ctx.setLineDash([6, 5]);
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(525, 105); ctx.lineTo(435, 168); ctx.stroke();
+      ctx.setLineDash([]);
+      // Lake Eyre-North
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath(); ctx.ellipse(422, 176, 18, 11, 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2; ctx.stroke();
+      // Murray & Darling
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(575, 145); ctx.lineTo(525, 205); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(578, 225); ctx.lineTo(500, 225); ctx.stroke();
+
+      // Artesian well widget
+      ctx.fillStyle = '#1e293b';
+      roundRectPath(ctx, 20, 225, 240, 88, 10);
+      ctx.fill();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#0284c7';
+      roundRectPath(ctx, 30, 282, 220, 22, 5);
+      ctx.fill();
+
+      const spurt = Math.abs(Math.sin(animTick * 0.14)) * 12;
+      ctx.fillStyle = '#7dd3fc';
+      roundRectPath(ctx, 136, 246 - spurt, 8, 36 + spurt, 4);
+      ctx.fill();
+
+      drawHotspots(st.hotspots, completedMapTarget);
+      drawExplorerSprite(explorer.x, explorer.y, false);
+    }
+
+    else if (st.mode === 'safari_explore') {
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 175);
+      skyGrad.addColorStop(0, '#0284c7');
+      skyGrad.addColorStop(1, '#7dd3fc');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, 840, 175);
+
+      // Glowing sun
+      ctx.save();
+      ctx.shadowColor = '#fde047';
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(755, 42, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Drifting clouds
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      const c1x = (120 + animTick * 0.25) % 880 - 40;
+      ctx.beginPath(); ctx.arc(c1x, 48, 16, 0, Math.PI*2); ctx.arc(c1x+18, 44, 20, 0, Math.PI*2); ctx.arc(c1x+36, 48, 15, 0, Math.PI*2); ctx.fill();
+
+      // Landscape zones
+      ctx.fillStyle = '#15803d'; ctx.fillRect(0, 175, 290, 155);
+      ctx.fillStyle = '#ca8a04'; ctx.fillRect(290, 175, 280, 155);
+      ctx.fillStyle = '#c2410c'; ctx.fillRect(570, 175, 270, 155);
+
+      // River
+      ctx.fillStyle = '#0284c7';
+      roundRectPath(ctx, 75, 208, 160, 32, 12);
+      ctx.fill();
+
+      // Smooth Eucalyptus
+      ctx.fillStyle = '#e2e8f0';
+      roundRectPath(ctx, 348, 118, 12, 68, 5);
+      ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.ellipse(354, 102, 42, 22, 0, 0, Math.PI * 2); ctx.fill();
+      // Koala
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath(); ctx.arc(348, 138, 8, 0, Math.PI * 2); ctx.fill();
+
+      // Smooth Kangaroo
+      ctx.fillStyle = '#b45309';
+      ctx.beginPath(); ctx.ellipse(522, 196, 10, 14, -0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(528, 179, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(514, 204); ctx.lineTo(500, 208); ctx.stroke();
+
+      // Scrub bushes
+      for (let sx = 610; sx <= 790; sx += 46) {
+        ctx.fillStyle = '#3f6212';
+        ctx.beginPath(); ctx.ellipse(sx + 16, 178, 18, 11, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#65a30d';
+        ctx.beginPath(); ctx.ellipse(sx + 16, 171, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      drawHotspots(st.hotspots, completedMapTarget);
+      drawExplorerSprite(explorer.x, 225, false);
+    }
+
+    else if (st.mode === 'eco_city') {
+      drawOceanGradient();
+      drawAustraliaSilhouette(0, 0, 1, '#d97706', '#fef3c7');
+      const coralColors = ['#f472b6', '#38bdf8', '#fde047', '#f8fafc'];
+      for (let i = 0; i < 9; i++) {
+        ctx.fillStyle = coralColors[i % coralColors.length];
+        ctx.beginPath();
+        ctx.arc(548 + i * 7, 68 + i * 10, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Sydney Opera House sails
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.moveTo(592, 194); ctx.quadraticCurveTo(596, 178, 603, 194); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(602, 194); ctx.quadraticCurveTo(608, 174, 616, 194); ctx.fill();
+
+      // Ecological alert pulse
+      const alertR = 9 + Math.sin(animTick * 0.15) * 3;
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.35)';
+      ctx.beginPath(); ctx.arc(390, 175, alertR, 0, Math.PI * 2); ctx.fill();
+
+      drawHotspots(st.hotspots, completedMapTarget);
+      drawExplorerSprite(explorer.x, explorer.y, false);
+    }
+
+    else if (st.mode === 'final_exam') {
+      drawOceanGradient();
+      drawAustraliaSilhouette(0, 0, 1, '#f59e0b', '#fef3c7');
+      for (let i = 0; i < 6; i++) {
+        const angle = (animTick * 0.025) + i * (Math.PI / 3);
+        const sx = 435 + Math.cos(angle) * 215;
+        const sy = 165 + Math.sin(angle) * 112;
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+      labelMgr.draw('ФІНАЛЬНИЙ ТУРНІР • Натискайте на картки для повторення', 420, 28, 'rgba(120, 53, 15, 0.95)', '#fef3c7', '#f59e0b');
+      labelMgr.draw(`Набрано балів: ${totalScore} із 360`, 420, 302, 'rgba(15, 23, 42, 0.92)', '#bbf7d0', '#22c55e');
+      drawHotspots(st.hotspots);
+    }
+  }
+
+  // ===== UI RENDERING =====
+  function renderNav() {
+    stageNav.innerHTML = '';
+    STAGES.forEach((st, idx) => {
+      const btn = document.createElement('button');
+      const allDone = st.tasks.every((_, tIdx) => completedTasks.has(`${st.id}_${tIdx}`));
+      btn.className = 'stage-btn' + (idx === currentStage ? ' active' : '') + (allDone ? ' done' : '');
+      btn.textContent = (allDone ? '✅ ' : '') + st.short;
+      btn.onclick = () => {
+        currentStage = idx;
+        currentTaskIdx = 0;
+        answered = false;
+        explorer.x = explorer.tx = 420;
+        explorer.y = explorer.ty = 155;
+        hideSpotInfo();
+        renderAll();
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      };
+      stageNav.appendChild(btn);
+    });
+  }
+
+  function renderTask() {
+    const st = STAGES[currentStage];
+    const task = st.tasks[currentTaskIdx];
+    const key = `${st.id}_${currentTaskIdx}`;
+    const alreadyDone = completedTasks.has(key);
+    const isMapTask = task.type === 'map_click';
+
+    sceneBadge.textContent = st.badge;
+    sceneHint.textContent = st.hint;
+    scoreDisplay.textContent = `⭐ ${totalScore} / 360`;
+
+    const hasExplorer = ['map_explore', 'contour_map', 'tectonic_profile', 'hydro_explore', 'safari_explore', 'eco_city'].includes(st.mode);
+    dpadBar.style.display = hasExplorer ? 'flex' : 'none';
+    dpadInfo.textContent = isMapTask
+      ? '🎯 Завдання: натисніть на потрібний об’єкт на сцені вище!'
+      : 'Натискайте на точки на сцені, щоб відкрити інформацію з довідника';
+
+    taskStep.textContent = `Завдання ${currentTaskIdx + 1} з ${st.tasks.length}`;
+    taskGr.textContent = task.gr;
+    taskTypeTag.style.display = isMapTask ? 'inline-block' : 'none';
+    taskQuestion.textContent = task.q;
+    taskContext.textContent = task.ctx;
+
+    feedbackBox.className = 'feedback-box';
+    feedbackBox.innerHTML = '';
+    btnNext.style.display = 'none';
+    diplomaContainer.style.display = 'none';
+
+    if (isMapTask) {
+      optionsGrid.style.display = 'none';
+      interactivePromptArea.style.display = 'block';
+      interactivePromptArea.innerHTML = `
+        <div class="map-task-prompt">
+          <span class="map-task-text">${alreadyDone
+            ? '✅ Об’єкт успішно знайдено на сцені!'
+            : '👆 Клікніть на відповідний маркер на сцені вище або підведіть до нього дослідника.'}</span>
+        </div>
+      `;
+    } else {
+      interactivePromptArea.style.display = 'none';
+      optionsGrid.style.display = 'grid';
+      optionsGrid.innerHTML = '';
+      const letters = ['А', 'Б', 'В', 'Г'];
+      task.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${optText}</span>`;
+        if (alreadyDone && idx === task.ans) {
+          btn.classList.add('correct');
+        }
+        btn.onclick = () => handleAnswer(idx);
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    if (alreadyDone) {
+      answered = true;
+      showFeedback(true, task.explain);
+      showNextOrDiploma();
+    }
+  }
+
+  function completeCurrentTask() {
+    const st = STAGES[currentStage];
+    const task = st.tasks[currentTaskIdx];
+    answered = true;
+    sfxOk();
+
+    const key = `${st.id}_${currentTaskIdx}`;
+    if (!completedTasks.has(key)) {
+      completedTasks.add(key);
+      totalScore += 10;
+      if (task.gr.startsWith('ГР1')) grScores.GR1 += 10;
+      else if (task.gr.startsWith('ГР2')) grScores.GR2 += 10;
+      else grScores.GR3 += 10;
+      scoreDisplay.textContent = `⭐ ${totalScore} / 360`;
+      renderNav();
+    }
+    if (task.type === 'map_click') {
+      renderTask();
+    }
+    showFeedback(true, task.explain);
+    showNextOrDiploma();
+  }
+
+  function handleAnswer(selectedIdx) {
+    if (answered) return;
+    const st = STAGES[currentStage];
+    const task = st.tasks[currentTaskIdx];
+    const buttons = optionsGrid.querySelectorAll('.opt-btn');
+
+    if (selectedIdx === task.ans) {
+      buttons[selectedIdx].classList.add('correct');
+      buttons.forEach(b => b.disabled = true);
+      completeCurrentTask();
+    } else {
+      sfxErr();
+      buttons[selectedIdx].classList.add('wrong');
+      buttons[selectedIdx].disabled = true;
+      showFeedback(false, 'Не зовсім так! Спробуйте ще раз або натисніть «💡 Підказка».');
+    }
+  }
+
+  function showFeedback(isOk, text) {
+    feedbackBox.className = 'feedback-box show ' + (isOk ? 'ok' : 'err');
+    feedbackBox.innerHTML = `<span>${isOk ? '✅' : '⚠️'}</span><span>${text}</span>`;
+  }
+
+  function showNextOrDiploma() {
+    const st = STAGES[currentStage];
+    const isLastTaskInStage = currentTaskIdx >= st.tasks.length - 1;
+    const isLastStage = currentStage >= STAGES.length - 1;
+
+    if (!isLastTaskInStage || !isLastStage) {
+      btnNext.style.display = 'inline-flex';
+      btnNext.textContent = isLastTaskInStage ? 'Наступний етап ➔' : 'Наступне завдання ➔';
+    } else {
+      btnNext.style.display = 'none';
+      renderDiplomaPanel();
+    }
+  }
+
+  function renderDiplomaPanel() {
+    const grade12 = Math.max(4, Math.min(12, Math.round((totalScore / 360) * 12)));
+    diplomaContainer.style.display = 'block';
+    diplomaContainer.innerHTML = `
+      <div class="diploma-box">
+        <div style="font-size:16px;font-weight:800;color:#fde68a;">🏆 Вітаємо! Експедицію Австралією завершено!</div>
+        <div style="font-size:13px;color:#cbd5e1;">Загальний результат: <b>${totalScore} / 360 балів</b> • Орієнтовний рівень НУШ: <b>${grade12} балів</b></div>
+        <div class="diploma-grid">
+          <div class="gr-stat"><div class="gr-stat-title">ГР1 • Картографія</div><div class="gr-stat-val">${grScores.GR1} / ${grMax.GR1}</div></div>
+          <div class="gr-stat"><div class="gr-stat-title">ГР2 • Дослідження</div><div class="gr-stat-val">${grScores.GR2} / ${grMax.GR2}</div></div>
+          <div class="gr-stat"><div class="gr-stat-title">ГР3 • Природа і люди</div><div class="gr-stat-val">${grScores.GR3} / ${grMax.GR3}</div></div>
+        </div>
+        <div class="diploma-input-row">
+          <input class="diploma-input" id="studentNameInput" type="text" placeholder="Введіть прізвище та ім’я учня..." maxlength="42">
+          <button class="btn-primary" id="btnDownloadCert">🖼️ Зберегти диплом (PNG)</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btnDownloadCert').onclick = () => {
+      const name = (document.getElementById('studentNameInput').value || 'Юний Дослідник 7 класу').trim();
+      downloadDiplomaPng(name, totalScore, grade12);
+    };
+  }
+
+  function downloadDiplomaPng(studentName, score, grade12) {
+    const c = document.createElement('canvas');
+    c.width = 900; c.height = 600;
+    const g = c.getContext('2d');
+
+    g.fillStyle = '#0f172a';
+    g.fillRect(0, 0, 900, 600);
+    g.strokeStyle = '#f59e0b';
+    g.lineWidth = 8;
+    g.strokeRect(20, 20, 860, 560);
+    g.strokeStyle = '#38bdf8';
+    g.lineWidth = 2;
+    g.strokeRect(34, 34, 832, 532);
+
+    g.fillStyle = '#fde68a';
+    g.font = 'bold 34px "Segoe UI", sans-serif';
+    g.textAlign = 'center';
+    g.fillText('ДИПЛОМ ЮНОГО ДОСЛІДНИКА АВСТРАЛІЇ', 450, 95);
+
+    g.fillStyle = '#94a3b8';
+    g.font = '18px "Segoe UI", sans-serif';
+    g.fillText('Географія 7 клас НУШ • Розділ ІІІ, Тема 2 «Австралія» (§19–§23)', 450, 132);
+
+    g.fillStyle = '#f8fafc';
+    g.font = '20px "Segoe UI", sans-serif';
+    g.fillText('Нагороджується', 450, 195);
+
+    g.fillStyle = '#38bdf8';
+    g.font = 'bold 36px "Segoe UI", sans-serif';
+    g.fillText(studentName, 450, 245);
+
+    g.fillStyle = '#cbd5e1';
+    g.font = '19px "Segoe UI", sans-serif';
+    g.fillText('за успішне проходження 9 інтерактивних етапів експедиції та ПР №12–13', 450, 300);
+
+    g.fillStyle = '#1e293b';
+    g.fillRect(120, 340, 660, 110);
+    g.strokeStyle = '#f59e0b';
+    g.strokeRect(120, 340, 660, 110);
+
+    g.fillStyle = '#fde68a';
+    g.font = 'bold 24px "Segoe UI", sans-serif';
+    g.fillText(`Результат: ${score} / 360 балів  •  Рівень НУШ: ${grade12} балів`, 450, 385);
+
+    g.fillStyle = '#bbf7d0';
+    g.font = '17px "Segoe UI", sans-serif';
+    g.fillText(`ГР1: ${grScores.GR1}/${grMax.GR1}   |   ГР2: ${grScores.GR2}/${grMax.GR2}   |   ГР3: ${grScores.GR3}/${grMax.GR3}`, 450, 425);
+
+    g.fillStyle = '#94a3b8';
+    g.font = '15px "Segoe UI", sans-serif';
+    g.fillText('ГеоЕкспедиція • Навчальний квест', 450, 520);
+
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = 'Diploma_Australia_7kl.png';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => document.body.removeChild(a), 200);
+  }
+
+  function renderAll() {
+    renderNav();
+    renderTask();
+  }
+
+  // ===== INTERACTIONS & HOTSPOT COLLISIONS =====
+  function checkHotspotInteraction(px, py) {
+    const st = STAGES[currentStage];
+    const task = st.tasks[currentTaskIdx];
+    if (!st.hotspots || st.hotspots.length === 0) return;
+
+    // Find closest hotspot within 38px radius
+    let nearest = null;
+    let minDist = 38;
+    st.hotspots.forEach(h => {
+      const d = Math.hypot(px - h.x, py - h.y);
+      if (d < minDist) {
+        minDist = d;
+        nearest = h;
+      }
+    });
+
+    if (!nearest) return;
+
+    const isMaskedTarget = task && task.type === 'map_click' && task.targetId === nearest.id && !answered;
+
+    if (isMaskedTarget) {
+      showSpotInfo(nearest, '✅ Знайдено: ');
+      completeCurrentTask();
+    } else {
+      showSpotInfo(nearest, '📖 Довідник • ');
+      if (task && task.type === 'map_click' && !answered) {
+        sfxErr();
+        showFeedback(false, `Це «${nearest.label}». Пошукайте інший об’єкт за умовою завдання!`);
+      }
+    }
+  }
+
+  btnNext.onclick = () => {
+    const st = STAGES[currentStage];
+    hideSpotInfo();
+    if (currentTaskIdx < st.tasks.length - 1) {
+      currentTaskIdx++;
+      answered = false;
+      renderTask();
+    } else if (currentStage < STAGES.length - 1) {
+      currentStage++;
+      currentTaskIdx = 0;
+      answered = false;
+      explorer.x = explorer.tx = 420;
+      explorer.y = explorer.ty = 155;
+      renderAll();
+      const activeBtn = stageNav.querySelector('.stage-btn.active');
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
+
+  btnHint.onclick = () => {
+    const task = STAGES[currentStage].tasks[currentTaskIdx];
+    showFeedback(true, 'Підказка: ' + task.hint);
+  };
+
+  // Explorer movement (keyboard + touch D-pad)
+  function moveExplorer(dir) {
+    const step = 30;
+    if (dir === 'left') { explorer.tx = Math.max(40, explorer.tx - step); explorer.facing = -1; }
+    if (dir === 'right') { explorer.tx = Math.min(800, explorer.tx + step); explorer.facing = 1; }
+    if (dir === 'up') explorer.ty = Math.max(40, explorer.ty - step);
+    if (dir === 'down') explorer.ty = Math.min(295, explorer.ty + step);
+    sfxStep();
+    checkHotspotInteraction(explorer.tx, explorer.ty);
+  }
+
+  document.querySelectorAll('.dpad-btn').forEach(btn => {
+    btn.addEventListener('click', () => moveExplorer(btn.dataset.dir));
+  });
+
+  window.addEventListener('keydown', e => {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft') moveExplorer('left');
+    if (e.key === 'ArrowRight') moveExplorer('right');
+    if (e.key === 'ArrowUp') moveExplorer('up');
+    if (e.key === 'ArrowDown') moveExplorer('down');
+  });
+
+  // Canvas tap / click interaction
+  function handleCanvasTap(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = LOGICAL_W / Math.max(1, rect.width);
+    const scaleY = LOGICAL_H / Math.max(1, rect.height);
+    const cx = (clientX - rect.left) * scaleX;
+    const cy = (clientY - rect.top) * scaleY;
+
+    if (cx < explorer.x) explorer.facing = -1;
+    else if (cx > explorer.x) explorer.facing = 1;
+
+    explorer.tx = cx;
+    explorer.ty = cy;
+    sfxStep();
+    checkHotspotInteraction(cx, cy);
+  }
+
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches && e.touches.length > 0) {
+      e.preventDefault();
+      handleCanvasTap(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('click', e => {
+    handleCanvasTap(e.clientX, e.clientY);
+  });
+
+  // Header Buttons
+  document.getElementById('btnSound').onclick = (e) => {
+    soundEnabled = !soundEnabled;
+    e.currentTarget.textContent = soundEnabled ? '🔊 Звук' : '🔇 Тиша';
+  };
+
+  const guideModal = document.getElementById('guideModal');
+  document.getElementById('btnGuide').onclick = () => guideModal.classList.add('open');
+  document.getElementById('btnCloseGuide').onclick = () => guideModal.classList.remove('open');
+  guideModal.onclick = (e) => { if (e.target === guideModal) guideModal.classList.remove('open'); };
+
+  document.getElementById('btnSaveHtml').onclick = () => {
+    spotPopover.classList.remove('visible');
+    const htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'GeoExpedition_Australia_7kl_HD.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
+  };
+
+  // Animation loop
+  function loop() {
+    animTick++;
+    renderScene();
+    requestAnimationFrame(loop);
+  }
+
+  renderAll();
+  loop();
+})();
+</script>
+</body>
+</html>
